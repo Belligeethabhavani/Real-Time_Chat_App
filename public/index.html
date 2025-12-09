@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Start Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="join-body">
+    <div class="join-container">
+      <div class="form-group">
+        <label for="username">Username<span class="required">*</span></label>
+        <input id="username" type="text" placeholder="Enter your username" />
+        <small class="error" id="username-error"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="room">Room name<span class="required">*</span></label>
+        <input id="room" type="text" placeholder="Enter room name" />
+        <small class="error" id="room-error"></small>
+      </div>
+
+      <button id="start-chat" class="primary-btn">Start Chat</button>
+    </div>
+
+    <script>
+      const usernameInput = document.getElementById("username");
+      const roomInput = document.getElementById("room");
+      const startBtn = document.getElementById("start-chat");
+      const userErr = document.getElementById("username-error");
+      const roomErr = document.getElementById("room-error");
+
+      startBtn.addEventListener("click", () => {
+        const username = usernameInput.value.trim();
+        const room = roomInput.value.trim();
+
+        userErr.textContent = "";
+        roomErr.textContent = "";
+
+        let valid = true;
+        if (!username) {
+          userErr.textContent = "Username is required";
+          valid = false;
+        }
+        if (!room) {
+          roomErr.textContent = "Room name is required";
+          valid = false;
+        }
+        if (!valid) return;
+
+        const encodedRoom = encodeURIComponent(room);
+        const encodedUser = encodeURIComponent(username);
+
+        // Requirement: URL-based rooms
+        window.location.href = `/room/${encodedRoom}?username=${encodedUser}`;
+      });
+    </script>
+  </body>
+</html>

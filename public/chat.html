@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chat Room</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="chat-body">
+    <div class="chat-wrapper" id="chat-wrapper">
+      <header class="chat-header">
+        <button class="back-btn" onclick="window.location.href='/'">←</button>
+        <h1 class="room-title" id="room-name">Room</h1>
+      </header>
+
+      <section class="limit-section">
+        <span>Message Limit</span>
+        <div class="limit-bar" id="limit-bar">
+          <!-- 10 blocks, we color them with JS -->
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+          <div class="limit-block"></div>
+        </div>
+      </section>
+
+      <main class="chat-main" id="messages"></main>
+
+      <form class="chat-input-bar" id="message-form">
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Enter your message here...."
+          autocomplete="off"
+        />
+        <button type="submit" class="primary-btn" id="send-btn">Send</button>
+      </form>
+    </div>
+
+    <!-- Full-screen limit modal -->
+    <div class="modal-overlay hidden" id="limit-modal">
+      <div class="modal-card">
+        <p class="modal-text">
+          You've completed your free tier.<br />
+          Please buy more credits to continue chatting.
+        </p>
+        <button class="primary-btn" id="buy-credits-btn">Buy Credits</button>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
